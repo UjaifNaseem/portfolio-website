@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujaif Naseem | Portfolio</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0B746C; /* Rich Turquoise */
+            --secondary-bg: #FFEACF; /* Sweet Cream */
+            --text-light: #FFFFFF;
+            --text-dark: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Styles --- */
+        section {
+            padding: 100px 10% 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Navbar --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.sticky {
+            background: var(--primary-color);
+            padding: 15px 10%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        nav ul {
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-bg);
+        }
+
+        /* --- Mobile Nav --- */
+        .menu-toggle {
+            display: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #085a54 100%);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+            padding: 0 10%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Abstract background shapes */
+        .hero-bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 234, 207, 0.05);
+            border-radius: 50%;
+        }
+
+        .shape-1 { width: 500px; height: 500px; top: -200px; right: -100px; }
+        .shape-2 { width: 300px; height: 300px; bottom: -100px; left: -50px; filter: blur(40px); }
+        .shape-3 { width: 200px; height: 200px; top: 40%; left: 10%; background: radial-gradient(circle, rgba(255, 234, 207, 0.1) 0%, transparent 70%); }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            z-index: 2;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .hero-text h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            color: var(--secondary-bg);
+        }
+
+        .hero-text p {
+            max-width: 600px;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #f0f0f0;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: inline-block;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-bg);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--secondary-bg);
+            color: var(--secondary-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border-color: var(--secondary-bg);
+            color: var(--secondary-bg);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-bg);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero-img-container {
+            flex: 0 0 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 1.2s ease 0.3s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .profile-img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 10px solid var(--secondary-bg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: float 6s ease-in-out infinite;
+            transition: var(--transition);
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- About Section --- */
+        #about {
+            background-color: var(--secondary-bg);
+            position: relative;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        /* Vertical Social Icons - About Section Left */
+        .vertical-socials {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .social-icon {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+            color: #085a54;
+        }
+
+        /* --- Skills Section --- */
+        #skills {
+            background-color: #fff;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-bottom: 5px solid transparent;
+            transform-style: preserve-3d;
+        }
+
+        .skill-category:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-badge {
+            background: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            color: #555;
+            border: 1px solid #eee;
+        }
+
+        /* --- Experience Section --- */
+        #experience {
+            background-color: #f4f7f6;
+        }
+
+        .exp-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            border-bottom: 5px solid transparent;
+        }
+
+        .exp-card:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .exp-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .exp-header .company {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .exp-header .duration {
+            font-size: 0.9rem;
+            color: #777;
+            background: #eee;
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+
+        .exp-list {
+            list-style: none;
+        }
+
+        .exp-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .exp-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        /* --- Education Section --- */
+        #education {
+            background-color: var(--secondary-bg);
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .edu-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            text-align: center;
+            border-bottom: 5px solid transparent;
+            transform-style: preserve-3d;
+        }
+
+        .edu-card:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .edu-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .edu-card .university {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .edu-card .date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* --- Certifications Section --- */
+        #certifications {
+            background-color: #fff;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .cert-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #eee;
+            border-bottom: 5px solid transparent;
+            transform-style: preserve-3d;
+        }
+
+        .cert-card:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .cert-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .cert-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .cert-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 50px 10% 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-socials a {
+            font-size: 1.5rem;
+            color: #ccc;
+        }
+
+        .footer-socials a:hover {
+            color: var(--secondary-bg);
+        }
+
+        .footer-contact {
+            font-size: 1rem;
+            color: #ccc;
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--secondary-bg);
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #666;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            width: 100%;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 991px) {
+            header, header.sticky {
+                padding: 15px 5%;
+            }
+            section {
+                padding: 80px 5% 60px;
+            }
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+            .hero-img-container {
+                flex: 0 0 300px;
+            }
+            .profile-img {
+                width: 300px;
+                height: 300px;
+            }
+            .vertical-socials {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            nav {
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                width: 100%;
+                background: var(--primary-color);
+                padding: 20px 5%;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            nav.active {
+                left: 0;
+            }
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li {
+                margin: 15px 0;
+                margin-left: 0;
+            }
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            .hero-text {
+                order: 2;
+            }
+            .hero-img-container {
+                order: 1;
+                flex: 0 0 auto;
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .profile-img {
+                width: 250px;
+                height: 250px;
+            }
+            .about-container {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="header">
+        <a href="#home" class="logo">UN.</a>
+        <div class="menu-toggle" id="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="navbar">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <!-- Abstract background elements -->
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <div class="hero-container">
+            <!-- Left Side Content -->
+            <div class="hero-text">
+                <h1>Ujaif Naseem</h1>
+                <h2>Computer Science Undergraduate | Front-End Developer</h2>
+                <p>
+                    Passionate Computer Science undergraduate with experience in front-end development, WordPress and cloud technologies. Skilled in building responsive and user-friendly web applications.
+                </p>
+                <div class="hero-btns">
+                    <a href="#skills" class="btn btn-primary">View Skills</a>
+                    <a href="#" class="btn btn-secondary">Download Resume</a>
+                </div>
+            </div>
+
+            <!-- Right Side Image -->
+            <div class="hero-img-container">
+                <img src="https://github.com/UjaifNaseem.png" alt="Ujaif Naseem" class="profile-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <!-- Vertical Social Icons (Left Side) -->
+        <div class="vertical-socials">
+            <a href="https://github.com/UjaifNaseem" target="_blank" class="social-icon" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/ujaifnaseem/" target="_blank" class="social-icon" title="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </div>
+
+        <h2 class="section-title reveal">About Me</h2>
+        <div class="about-container reveal">
+            <div class="about-text">
+                <p>
+                    Passionate and self-driven Computer Science undergraduate with hands-on experience in front-end development, WordPress and cloud technologies. Skilled in building responsive and user-friendly web applications.
+                </p>
+                <p>
+                    Seeking a full-time role to contribute development skills, learn from industry professionals and grow into a well-rounded software engineer.
+                </p>
+                <p>
+                    <i class="fas fa-map-marker-alt" style="color: var(--primary-color); margin-right: 10px;"></i> 
+                    Prayagraj, Uttar Pradesh, India
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title reveal">My Skills</h2>
+        <div class="skills-grid reveal">
+            <!-- Frontend -->
+            <div class="skill-category">
+                <h3><i class="fas fa-code"></i> Frontend</h3>
+                <div class="skill-list">
+                    <span class="skill-badge">HTML5</span>
+                    <span class="skill-badge">CSS3</span>
+                    <span class="skill-badge">JavaScript</span>
+                    <span class="skill-badge">React.js</span>
+                </div>
+            </div>
+
+            <!-- CMS & Web Tools -->
+            <div class="skill-category">
+                <h3><i class="fab fa-wordpress"></i> CMS & Web Tools</h3>
+                <div class="skill-list">
+                    <span class="skill-badge">WordPress</span>
+                    <span class="skill-badge">Hostinger</span>
+                    <span class="skill-badge">Web Hosting</span>
+                    <span class="skill-badge">Deployment</span>
+                </div>
+            </div>
+
+            <!-- Programming Languages -->
+            <div class="skill-category">
+                <h3><i class="fas fa-terminal"></i> Programming</h3>
+                <div class="skill-list">
+                    <span class="skill-badge">Java</span>
+                    <span class="skill-badge">Python</span>
+                </div>
+            </div>
+
+            <!-- Cloud -->
+            <div class="skill-category">
+                <h3><i class="fab fa-aws"></i> Cloud</h3>
+                <div class="skill-list">
+                    <span class="skill-badge">AWS</span>
+                    <span class="skill-badge">Cloud Computing Basics</span>
+                </div>
+            </div>
+
+            <!-- Cybersecurity -->
+            <div class="skill-category">
+                <h3><i class="fas fa-shield-alt"></i> Cybersecurity</h3>
+                <div class="skill-list">
+                    <span class="skill-badge">Fundamentals of Cybersecurity</span>
+                </div>
+            </div>
+
+            <!-- Soft Skills -->
+            <div class="skill-category">
+                <h3><i class="fas fa-users"></i> Soft Skills</h3>
+                <div class="skill-list">
+                    <span class="skill-badge">Problem Solving</span>
+                    <span class="skill-badge">Independent Working</span>
+                    <span class="skill-badge">Team Collaboration</span>
+                    <span class="skill-badge">Communication</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title reveal">Experience</h2>
+        <div class="exp-card reveal">
+            <div class="exp-header">
+                <div>
+                    <h3>WordPress Development Intern</h3>
+                    <div class="company">LB Elite Travel</div>
+                </div>
+                <div class="duration">3 Months | Remote</div>
+            </div>
+            <ul class="exp-list">
+                <li>Designed and developed the complete company website from scratch using WordPress for a travel startup.</li>
+                <li>Hosted and deployed the live website on Hostinger, handling domain setup and full deployment process.</li>
+                <li>Built a fully responsive website ensuring smooth user experience across mobile, tablet and desktop devices.</li>
+                <li>Worked independently as the sole developer managing design, development and deployment end-to-end.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title reveal">Education</h2>
+        <div class="edu-grid">
+            <div class="edu-card reveal">
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <div class="university">United University, Prayagraj, UP</div>
+                <div class="date">Expected June 2026</div>
+            </div>
+            <div class="edu-card reveal">
+                <h3>Intermediate (Class 12th)</h3>
+                <div class="university">PT R S M I C Madaripur Utroan, Prayagraj - UP Board</div>
+                <div class="date">2023</div>
+            </div>
+            <div class="edu-card reveal">
+                <h3>High School (Class 10th)</h3>
+                <div class="university">K S N I C Nimi Thariya Utroan, Prayagraj - UP Board</div>
+                <div class="date">2021</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2 class="section-title reveal">Certifications</h2>
+        <div class="cert-grid reveal">
+            <div class="cert-card">
+                <i class="fas fa-certificate"></i>
+                <h4>Front-End Development Certification</h4>
+                <p>Simplilearn SkillUp</p>
+            </div>
+            <div class="cert-card">
+                <i class="fas fa-user-shield"></i>
+                <h4>Career Essentials in Cybersecurity</h4>
+                <p>LinkedIn Learning (Microsoft)</p>
+            </div>
+            <div class="cert-card">
+                <i class="fab fa-aws"></i>
+                <h4>AWS Cloud Computing</h4>
+                <p>Amazon Web Services</p>
+            </div>
+            <div class="cert-card">
+                <i class="fas fa-laptop-code"></i>
+                <h4>Web Development Internship Certificate</h4>
+                <p>LB Elite Travel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-socials">
+                <a href="https://github.com/UjaifNaseem" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/ujaifnaseem/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <div class="footer-contact">
+                <p><i class="fas fa-envelope"></i> shaansiddiqui680@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +91 7460836913</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Ujaif Naseem. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Sticky Header & Reveal on Scroll
+        const header = document.querySelector('header');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('sticky', window.scrollY > 0);
+            reveal();
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if(navbar.classList.contains('active')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+
+        // Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        // Initial reveal check
+        reveal();
+    </script>
+</body>
+</html>
